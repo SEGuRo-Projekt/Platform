@@ -4,7 +4,7 @@ The components compromising the SEGuRo platform are accessible via various sub-d
 
 - [`localhost`](https://localhost) Platform Landing Page
 - [`ui.localhost`](https://ui.localhost) Docker Web-Interface ([Yacht](https://yacht.sh/))
-- [`store.localhost`](https://store.localhost) S3 Datastore ([Minio](https://min.io/))
+- [`store.localhost`](https://store.localhost) S3 Datastore ([Silo](https://silo.pgsty.com/), a MinIO fork)
 - [`ui.store.localhost`](https://ui.store.localhost) S3 Datastore Web-Interface
 - [`registry.localhost`](https://registry.localhost) Docker Image Registry ([distribution](https://distribution.github.io/distribution/about/))
 - [`ui.registry.localhost`](https://ui.registry.localhost) Docker Image Registry Web-Interface ([docker-registry-ui](https://github.com/Joxit/docker-registry-ui))

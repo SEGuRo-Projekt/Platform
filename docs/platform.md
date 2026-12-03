@@ -36,7 +36,9 @@ The main features of S3 are:
 - **Flexibility:** S3 supports various data formats and enables access to data via APIs or directly via the web.
 - **Cost efficiency:** The prices for data stored in an S3 bucket with common cloud providers depend on the amount of storage used, the requests and the data transfer.
 
-In the SEGuRo platform, the S3 object storage is realized with the help of the open source software [Minio](https://min.io/).
+In the SEGuRo platform, the S3 object storage is realized with the help of the open source software [Silo](https://silo.pgsty.com/), a maintained fork of MinIO.
+Clients authenticate with their TLS client certificate; path-level access is granted by IAM policies which the ACL syncer derives from `config/acls/`.
+The web console at `ui.store.<DOMAIN>` allows managing buckets, objects, users and policies.
 
 ## Message Broker
 

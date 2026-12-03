@@ -92,7 +92,7 @@ roles:
 
   notebook-executor:
     store:
-      - object: "seguro/notebooks/#"
+      - object: "seguro/notebooks/*"
         actions:
           - GetObject
           - PutObject

@@ -24,6 +24,13 @@ IGNORED_CLIENTS = {
     "readonly",
     "writeonly",
     "admin",
+    # Built-in policies of Silo, which refuses to delete them
+    "consolereadonly",
+    "iamAdmin",
+    "infraAdmin",
+    "tablesAdmin",
+    "tablesReadOnly",
+    "tablesReadWrite",
 }
 
 ACL_PREFIX = "config/acls/"

@@ -20,9 +20,8 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Install Minio CLI client
-RUN curl --create-dirs -fsSL https://dl.min.io/client/mc/release/linux-amd64/mc -o /usr/local/bin/mc && \
-    chmod +x /usr/local/bin/mc
+# Install S3 admin CLI (mcli, drop-in for MinIO's `mc`) from the Silo image used in compose.yaml
+COPY --from=pgsty/silo:RELEASE.2026-11-12T00-00-00Z /usr/bin/mcli /usr/local/bin/mc
 
 # Install Docker CLI client
 RUN curl -fsSLO https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_VERSION}.tgz \
