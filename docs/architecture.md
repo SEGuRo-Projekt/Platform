@@ -49,16 +49,4 @@ In conclusion, mTLS authentication is a robust method for secure data communicat
 
 ## Data Integrity
 
-```{note}
-**ToDo:** This section still needs to be written.
-```
-
-![data_integrity](./_static/data_integrity.png)
-
-### Signing Chain
-
-```{note}
-**ToDo:** This section still needs to be written.
-```
-
 ![data_signing](./_static/data_signing.png)
