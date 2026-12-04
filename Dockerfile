@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2023-2026 Steffen Vogel, OPAL-RT Germany GmbH
 # SPDX-License-Identifier: Apache-2.0
 
+FROM golang:1.24-bookworm AS mc-builder
+RUN CGO_ENABLED=0 go install github.com/minio/mc@latest
+
 FROM python:3.13.12-bookworm AS python
 
 ARG DOCKER_VERSION=24.0.2
@@ -21,8 +24,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install Minio CLI client
-RUN curl --create-dirs -fsSL https://dl.min.io/client/mc/release/linux-amd64/mc -o /usr/local/bin/mc && \
-    chmod +x /usr/local/bin/mc
+COPY --from=mc-builder /go/bin/mc /usr/local/bin/mc
 
 # Install Docker CLI client
 RUN curl -fsSLO https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_VERSION}.tgz \
